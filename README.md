@@ -18,7 +18,7 @@ An AI-powered Gmail auto-reply workflow built with **n8n** and **Anthropic Claud
 
 ## 🖼️ Workflow
 
-![Workflow](screenshots/workflow.png)
+![Workflow](screenshots/workflow.png.jpeg)
 
 ---
 
