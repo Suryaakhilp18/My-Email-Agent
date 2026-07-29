@@ -55,7 +55,7 @@ Before using this workflow, make sure you have:
 1. Clone this repository.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/My-Email-Agent.git
+https://github.com/Suryaakhilp18/My-Email-Agent.git
 ```
 
 2. Open n8n.
@@ -105,6 +105,15 @@ My-Email-Agent/
 
 ---
 
+## 🔒 Security
+
+This repository does **not** contain API keys, OAuth tokens, or credentials.
+
+After importing the workflow into n8n, configure your own:
+
+- Gmail OAuth2 credentials
+- Anthropic API Key
+
 ## 📌 Notes
 
 - This repository does **not** include API keys or credentials.
@@ -115,13 +124,11 @@ My-Email-Agent/
 
 ## 👨‍💻 Author
 
-**Akhil**
+**Surya Akhil**
 
-B.Tech Computer Science Engineering Student
-
-Passionate about AI, Automation, Python, and Intelligent Workflow Development.
-
----
+- B.Tech Computer Science Engineering Student
+- Passionate about AI, Automation, Python, and Intelligent Workflows
+- Exploring n8n, LLMs, and AI-powered automation
 
 ## ⭐ Support
 
