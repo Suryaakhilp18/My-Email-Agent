@@ -1,135 +1,30 @@
-# 📧 AI Email Agent using n8n
+# Gmail reply agent
 
-An AI-powered Gmail auto-reply workflow built with **n8n** and **Anthropic Claude 3.5 Haiku**. This workflow automatically monitors incoming Gmail messages, understands the sender's intent, and generates natural, professional email replies on behalf of the user.
+An n8n workflow that reads incoming Gmail messages, asks Claude to compose a response and sends it in the original thread.
 
----
+![n8n](https://img.shields.io/badge/n8n-B63046?style=for-the-badge&logo=n8n&logoColor=white) ![Gmail](https://img.shields.io/badge/Gmail-B7352C?style=for-the-badge&logo=gmail&logoColor=white) ![Claude](https://img.shields.io/badge/Claude-995337?style=for-the-badge&logo=anthropic&logoColor=white)
 
-## 🚀 Features
+[**Workflow**](./workflow.json) · [**Setup**](#configure-the-workflow) · [**Preview**](./screenshots/workflow.png.jpeg)
 
-- 📩 Automatically monitors incoming Gmail messages
-- 🤖 Uses an AI Agent powered by Anthropic Claude 3.5 Haiku
-- 🧠 Understands the intent of incoming emails
-- ✍️ Generates personalized, human-like email replies
-- 💬 Replies directly within the same Gmail conversation
-- ⚡ Fully automated workflow built in n8n
-- 🔒 Uses OAuth2 authentication for Gmail
+![Gmail trigger connected to an AI agent and a Gmail reply action](./screenshots/workflow.png.jpeg)
 
----
+## How a message moves through the workflow
 
-## 🖼️ Workflow
+| Node | Responsibility |
+| --- | --- |
+| Gmail Trigger | Polls once a minute. The exported trigger has no message filters. |
+| AI Agent | Prepares the response using the incoming message and the configured instructions. |
+| Anthropic Chat Model | Supplies the language model. The export selects `claude-3-5-haiku-20241022`. |
+| Reply to a message | Sends the generated text through Gmail. |
 
-![Workflow](screenshots/workflow.png.jpeg)
+## Configure the workflow
 
----
+1. Download [workflow.json](./workflow.json) and import it into n8n. Keep it inactive during setup.
+2. Connect a test mailbox to both Gmail nodes and select your own Anthropic credential. Choose a model available to your account.
+3. Restrict the trigger to a dedicated test label or sender. Exclude automated replies and your own messages to avoid loops.
+4. Review the agent instructions and inspect the reply node’s message ID and text mappings.
+5. Send a non-sensitive test email from a second mailbox. Run the workflow once and confirm that exactly one reply appears in the same thread.
 
-## 🔄 Workflow Overview
+**Before activation**, check which message fields leave Gmail for model processing. The workflow sends replies automatically, with no manual review step.
 
-```text
-Gmail Trigger
-        │
-        ▼
-Anthropic Chat Model
-        │
-        ▼
-AI Agent
-        │
-        ▼
-Reply to Gmail
-```
-
----
-
-## 📋 Prerequisites
-
-Before using this workflow, make sure you have:
-
-- n8n installed (Cloud or Self-hosted)
-- Gmail OAuth2 credentials configured
-- Anthropic API Key
-- A Gmail account with API access enabled
-
----
-
-## 📥 Installation
-
-1. Clone this repository.
-
-```bash
-https://github.com/Suryaakhilp18/My-Email-Agent.git
-```
-
-2. Open n8n.
-
-3. Click **Import Workflow**.
-
-4. Select `workflow.json`.
-
-5. Connect your:
-   - Gmail OAuth2 credentials
-   - Anthropic API credentials
-
-6. Save and activate the workflow.
-
----
-
-## ⚙️ How It Works
-
-1. Gmail Trigger listens for new emails.
-2. The email content is sent to the AI Agent.
-3. Claude analyzes the email and determines the sender's intent.
-4. A professional, personalized reply is generated.
-5. The workflow automatically replies to the original email thread.
-
----
-
-## 📁 Project Structure
-
-```text
-My-Email-Agent/
-│
-├── workflow.json
-├── README.md
-├── .gitignore
-└── screenshots/
-    └── workflow.png
-```
-
----
-
-## 🛠️ Technologies Used
-
-- n8n
-- Anthropic Claude 3.5 Haiku
-- Gmail API
-- OAuth2 Authentication
-
----
-
-## 🔒 Security
-
-This repository does **not** contain API keys, OAuth tokens, or credentials.
-
-After importing the workflow into n8n, configure your own:
-
-- Gmail OAuth2 credentials
-- Anthropic API Key
-
-## 📌 Notes
-
-- This repository does **not** include API keys or credentials.
-- After importing the workflow, configure your own Gmail and Anthropic credentials in n8n.
-- The workflow is designed for educational purposes and personal automation.
-
----
-
-## 👨‍💻 Author
-
-**Surya Akhil**
-
-- B.Tech Computer Science Engineering Student
-- Passionate about AI, Automation, Python, and Intelligent Workflows
-- Exploring n8n, LLMs, and AI-powered automation
-
-## ⭐ Support
-
-If you found this project useful, consider giving it a ⭐ on GitHub.
+Built by [Surya Akhil](https://github.com/Suryaakhilp18).
